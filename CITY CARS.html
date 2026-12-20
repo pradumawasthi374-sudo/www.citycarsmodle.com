@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CITY CARS | Your Dream Drive Starts Here</title>
+<meta name="claude:search" content="Dark luxury website for CITY CARS, a premium car dealership. Browse a collection of Mercedes-Benz, BMW, Audi, Porsche, Range Rover and Lamborghini with sample prices, then call, WhatsApp or follow on Instagram. Styled like an international showroom with silver and racing red details.">
+<meta name="description" content="CITY CARS: premium automobiles, timeless designs and exceptional driving experiences. Call 8898986789.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#050505;--bg2:#111214;--tx:#fff;--si:#bfc3c7;--red:#e50926;--bd:#26282c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo,.btn,nav a,.k{font-family:Jost,'Helvetica Neue',sans-serif}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+section{padding:clamp(80px,11vw,150px) 0;position:relative}
+h2{font-size:clamp(2rem,5vw,4rem);line-height:1.05;font-weight:300;letter-spacing:.04em;text-transform:uppercase}
+h2 b{font-weight:600}
+.lead{color:var(--si);max-width:56ch;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border:1px solid var(--si);font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;background:none;color:#fff;position:relative;overflow:hidden;transition:color .4s,border-color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--tx);transform:translateX(-101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--bg);border-color:#fff}.btn:hover::before{transform:none}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.red::before{background:#fff}
+.btn.sm{padding:11px 18px;font-size:.7rem}
+#load{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;text-align:center}
+#load b{font:300 clamp(2rem,7vw,3.6rem)/1 Jost;letter-spacing:.5em;margin-right:-.5em}#load b em{font-style:normal;color:var(--red);font-weight:600}
+#load i{display:block;height:1px;background:var(--red);width:0;margin:24px auto 0}
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s;border-bottom:1px solid transparent}
+header.s{background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-color:var(--bd)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:500;font-size:1.15rem;letter-spacing:.32em}.logo svg{color:var(--red);width:30px;height:30px;stroke-width:1.5}
+nav{display:flex;gap:34px;align-items:center}
+nav a:not(.btn){font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#ddd;position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--red);transition:width .35s}
+nav a:not(.btn):hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;z-index:60}
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 80px;background:radial-gradient(ellipse 55% 45% at 68% 68%,rgba(229,9,38,.14),transparent 70%),linear-gradient(#050505,#0a0a0b)}
+.hero h1{font-size:clamp(3.4rem,10.5vw,9rem);line-height:.92;font-weight:300;letter-spacing:.02em;text-transform:uppercase}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 i{display:block;font-style:normal}.hero h1 b{font-weight:600}
+.hero p{color:var(--si);max-width:38ch;margin:28px 0 38px;font-size:1.08rem}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .txt{position:relative;z-index:2}
+.hero .car{position:absolute;right:-8vw;bottom:9vh;width:min(80vw,1120px)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .line{position:absolute;left:0;right:0;bottom:10vh;height:1px;background:linear-gradient(90deg,transparent,var(--red) 50%,transparent);opacity:.5}
+.col{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.car-c{background:var(--bg);border:1px solid var(--bd);display:flex;flex-direction:column;transition:border-color .4s,transform .4s}
+.car-c:hover{border-color:#555;transform:translateY(-6px)}
+.car-c .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,var(--g,#2a0b10),#08090a 72%);display:grid;place-items:center}
+.car-c .im svg{width:112%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.car-c:hover .im svg{transform:scale(1.12)}
+.car-c .im .tag{position:absolute;left:16px;top:14px;font:500 .66rem Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--si)}
+.car-c .bd{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.car-c .br{font:500 .72rem Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.car-c h3{font-size:1.5rem;font-weight:400;letter-spacing:.03em;margin-top:-8px}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:12px 0}
+.sp div{font-size:.8rem;color:var(--si)}.sp div+div{padding-left:12px;border-left:1px solid var(--bd)}.sp b{display:block;font:400 .65rem Jost;letter-spacing:.18em;text-transform:uppercase;color:#777;margin-bottom:2px}
+.pr{font:400 1.4rem Jost;letter-spacing:.04em}.pr small{display:block;font:300 .68rem Inter;color:#777;letter-spacing:.08em}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.why .grid{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--bd)}
+.f{padding:40px 28px;border-right:1px solid var(--bd);transition:background .4s}.f:last-child{border:0}.f:hover{background:var(--bg2)}
+.f svg{width:38px;height:38px;color:var(--red);stroke-width:1.2}.f h3{font-size:1.15rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin:24px 0 8px}.f p{color:var(--si);font-size:.92rem}
+.exp{min-height:90vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 30% 70%,rgba(229,9,38,.18),transparent),#070708;border-block:1px solid var(--bd)}
+.exp .car{position:absolute;left:-10vw;bottom:2vh;width:min(92vw,1240px);opacity:.9}
+.exp .txt{position:relative;z-index:2;margin-left:auto;max-width:520px}
+.exp::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(5,5,5,.85) 20%,transparent 70%)}
+.exp .wrap{position:relative;z-index:2}
+.about .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.fr{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--bd);background:radial-gradient(ellipse at 50% 88%,#2b0a0f,#09090a 66%)}
+.fr svg{position:absolute;width:175%;left:-32%;bottom:8%}.fr .rev{position:absolute;inset:0;background:var(--bg);transform-origin:top}
+.nums{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}.nums b{display:block;font:300 2.6rem/1 Jost}.nums span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--si)}
+.ig{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.gal a{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--bd);background:radial-gradient(ellipse at 50% 100%,var(--g),#08090a 75%);display:grid;place-items:center}
+.gal a:nth-child(1),.gal a:nth-child(6){grid-column:span 2;grid-row:span 2}
+.gal svg.car{width:130%;transition:transform .8s}.gal a:hover svg.car{transform:scale(1.12)}
+.gal .ov{position:absolute;inset:0;background:rgba(229,9,38,.75);display:grid;place-items:center;opacity:0;transition:opacity .35s}.gal a:hover .ov{opacity:1}
+.gal .ov svg{width:30px;height:30px}
+.contact{text-align:center;background:radial-gradient(ellipse 50% 70% at 50% 130%,rgba(229,9,38,.22),transparent),var(--bg)}
+.contact h2{max-width:16ch;margin:0 auto}.contact .lead{margin:22px auto 0}
+.info{margin:44px 0;display:grid;gap:6px;font-size:1.05rem;color:var(--si)}.info strong{font:500 1.4rem Jost;letter-spacing:.4em;color:#fff;margin-right:-.4em}
+.cta2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--bg2);border-top:1px solid var(--bd);padding:60px 0 30px}
+footer .t{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer p{color:var(--si);margin-top:10px}
+footer .l{display:flex;gap:28px;font:400 .74rem Jost;letter-spacing:.22em;text-transform:uppercase;flex-wrap:wrap;color:#ddd}footer .l a:hover{color:var(--red)}
+footer small{display:block;margin-top:44px;color:#777;font-size:.8rem;border-top:1px solid var(--bd);padding-top:24px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.why .grid{grid-template-columns:1fr 1fr}.f:nth-child(2){border-right:0}.f:nth-child(-n+2){border-bottom:1px solid var(--bd)}}
+@media(max-width:820px){
+ nav{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+ nav.o{transform:none}nav a:not(.btn){font-size:1.1rem}.burger{display:block}
+ .grid,.why .grid{grid-template-columns:1fr}.f{border-right:0;border-bottom:1px solid var(--bd)}.f:last-child{border:0}
+ .hero .car{width:150vw;right:-45vw;bottom:16vh;opacity:.55}.exp .car{width:170vw;left:-50vw;opacity:.5}.exp::after{background:rgba(5,5,5,.55)}
+ .about .row{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal a:nth-child(1),.gal a:nth-child(6){grid-column:span 2;grid-row:auto;aspect-ratio:2/1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="car" viewBox="0 0 600 200">
+  <ellipse cx="300" cy="186" rx="280" ry="9" fill="#000" opacity=".6"/>
+  <path d="M18 142C18 122 48 114 90 108L168 86C200 64 248 52 300 52C362 52 412 66 442 90L520 106C562 112 582 124 582 142V154H18Z" fill="var(--c,#0b0b0d)" stroke="#34373c" stroke-width="1.5"/>
+  <path d="M186 90C212 70 258 62 300 62C352 62 388 72 414 92Z" fill="#040405" stroke="#44474d"/>
+  <path d="M60 121H540" stroke="#fff" stroke-opacity=".1"/><path d="M24 130H62" stroke="#e50926" stroke-width="3"/><path d="M544 118H578" stroke="#eef3ff" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#050505" stroke="#44474d" stroke-width="2"><circle cx="138" cy="152" r="35"/><circle cx="472" cy="152" r="35"/></g>
+  <g fill="none" stroke="#bfc3c7" stroke-opacity=".6" stroke-width="2"><circle cx="138" cy="152" r="19"/><circle cx="472" cy="152" r="19"/></g>
+  <g fill="#e50926"><circle cx="138" cy="152" r="4"/><circle cx="472" cy="152" r="4"/></g>
+ </symbol>
+ <symbol id="suv" viewBox="0 0 600 200">
+  <ellipse cx="300" cy="186" rx="280" ry="9" fill="#000" opacity=".6"/>
+  <path d="M20 146C20 120 40 112 80 106L150 90L200 48H430L500 92C556 100 582 116 582 142V156H20Z" fill="var(--c,#0b0b0d)" stroke="#34373c" stroke-width="1.5"/>
+  <path d="M212 56H336V90H170ZM348 56H424L476 90H348Z" fill="#040405" stroke="#44474d"/>
+  <path d="M24 128H60" stroke="#e50926" stroke-width="3"/><path d="M548 112H580" stroke="#eef3ff" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#050505" stroke="#44474d" stroke-width="2"><circle cx="140" cy="154" r="36"/><circle cx="468" cy="154" r="36"/></g>
+  <g fill="none" stroke="#bfc3c7" stroke-opacity=".6" stroke-width="2"><circle cx="140" cy="154" r="20"/><circle cx="468" cy="154" r="20"/></g>
+ </symbol>
+ <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3.5 9l6.600 2.500M14 12.500l6.500 2.500"/></symbol>
+ <symbol id="ph" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.600-4.600A8.500 8.500 0 1 1 8 19.600z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2z"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol>
+ <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/></symbol>
+ <symbol id="shd" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+ <symbol id="wr" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z"/></symbol>
+ <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+</defs></svg>
+
+<div id="load"><div><b>CITY <em>CARS</em></b><i></i></div></div>
+
+<header id="hd"><div class="wrap">
+ <a href="#home" class="logo" aria-label="CITY CARS home"><svg class="i"><use href="#wheel"/></svg>CITY CARS</a>
+ <button class="burger" id="bg" aria-label="Menu"><svg class="i"><path d="M3 8h18M3 16h18"/></svg></button>
+ <nav id="nv"><a href="#home">Home</a><a href="#cars">Our Cars</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#cars" class="btn red sm">Explore Collection</a></nav>
+</div></header>
+
+<main id="home">
+<section class="hero">
+ <svg class="car" viewBox="0 0 600 200" style="--c:#08080a" aria-label="Black luxury sports car"><use href="#car"/></svg><div class="line"></div>
+ <div class="wrap txt">
+  <h1 aria-label="Drive your dream."><span><i>Drive your</i></span><span><i><b>dream.</b></i></span></h1>
+  <p class="hp">Discover exceptional automobiles, timeless designs and premium driving experiences at CITY CARS.</p>
+  <div class="cta hp"><a href="#cars" class="btn red">Explore our cars</a><a href="#contact" class="btn">Contact us</a></div>
+ </div>
+</section>
+
+<section class="col" id="cars"><div class="wrap">
+ <div class="head"><h2 class="rv">Explore our <b>collection</b></h2><p class="lead rv" style="margin:0">Sample listings for design purposes. Prices are placeholders; call for current stock and pricing.</p></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="why" id="services"><div class="wrap">
+ <h2 class="rv">More than <b>just a car.</b></h2>
+ <div class="grid">
+  <div class="f rv"><svg class="i"><use href="#gem"/></svg><h3>Premium Collection</h3><p>Hand-picked luxury and performance cars from the world’s leading marques.</p></div>
+  <div class="f rv"><svg class="i"><use href="#wr"/></svg><h3>Trusted Service</h3><p>Honest guidance and dependable support before and after you buy.</p></div>
+  <div class="f rv"><svg class="i"><use href="#shd"/></svg><h3>Quality Assurance</h3><p>Every vehicle is inspected so you can drive with confidence.</p></div>
+  <div class="f rv"><svg class="i"><use href="#hrt"/></svg><h3>Customer Satisfaction</h3><p>Your journey matters to us, from the first call to the first drive.</p></div>
+ </div>
+</div></section>
+
+<section class="exp">
+ <svg class="car par" data-p="40" viewBox="0 0 600 200" style="--c:#0c0c0e"><use href="#car"/></svg>
+ <div class="wrap"><div class="txt">
+  <h2 class="rv">Where luxury meets <b>performance.</b></h2>
+  <p class="lead rv">From the first conversation to the moment you take the keys, every detail is designed around you. Sit behind the wheel of cars engineered for presence, crafted with precision and ready for the road ahead.</p>
+ </div></div>
+</section>
+
+<section class="about" id="about"><div class="wrap row">
+ <div class="fr"><svg class="par" data-p="-24" viewBox="0 0 600 200" style="--c:#101012"><use href="#car"/></svg><div class="rev"></div></div>
+ <div>
+  <h2 class="rv">Our passion. <b>Your journey.</b></h2>
+  <p class="lead rv">At CITY CARS, we believe every car has a story. Our passion for automobiles inspires us to bring together exceptional designs, outstanding performance and memorable driving experiences. Discover your next dream car with us.</p>
+  <div class="nums rv"><div><b>6</b><span>Marques</span></div><div><b>100%</b><span>Inspected cars</span></div><div><b>1:1</b><span>Personal advice</span></div></div>
+ </div>
+</div></section>
+
+<section class="ig"><div class="wrap">
+ <div class="head"><div><h2 class="rv">Follow <b>the drive.</b></h2><p class="lead rv">@tiwarimotors00</p></div>
+ <a class="btn red rv" href="https://www.instagram.com/tiwarimotors00/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>Follow on Instagram</a></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <h2 class="rv">Let’s find your <b>dream car.</b></h2>
+ <p class="lead rv">Talk to the CITY CARS team about availability, test drives and finance options.</p>
+ <div class="info rv"><span class="k" style="letter-spacing:.4em;text-transform:uppercase">CITY CARS</span><strong>8898986789</strong><span>Instagram: @tiwarimotors00</span></div>
+ <div class="cta2 rv">
+  <a class="btn red" href="tel:8898986789"><svg class="i"><use href="#ph"/></svg>Call now</a>
+  <a class="btn" href="https://wa.me/918898986789" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp us</a>
+  <a class="btn" href="https://www.instagram.com/tiwarimotors00/" target="_blank" rel="noopener"><svg class="i"><use href="#ig"/></svg>Follow on Instagram</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="t">
+  <div><a href="#home" class="logo"><svg class="i"><use href="#wheel"/></svg>CITY CARS</a><p>Your Dream Drive Starts Here.</p><p>Phone: <a href="tel:8898986789">8898986789</a><br>Instagram: <a href="https://www.instagram.com/tiwarimotors00/" target="_blank" rel="noopener">@tiwarimotors00</a></p></div>
+  <div class="l"><a href="#home">Home</a><a href="#cars">Collection</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+ </div>
+ <small>© 2026 CITY CARS. All Rights Reserved.</small>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var cars=[
+ ['Mercedes-Benz','AMG GT 63','2023','Petrol','9-speed Auto','₹2.45 Cr','car','#0c0c0e','#2a0b10'],
+ ['BMW','M4 Competition','2024','Petrol','8-speed Auto','₹1.55 Cr','car','#7a0a18','#1d1012'],
+ ['Audi','RS e-tron GT','2023','Electric','2-speed Auto','₹2.05 Cr','car','#1b2027','#101821'],
+ ['Porsche','911 Carrera S','2024','Petrol','8-speed PDK','₹2.30 Cr','car','#7c8187','#16181c'],
+ ['Range Rover','Autobiography','2023','Diesel','8-speed Auto','₹3.10 Cr','suv','#0e1210','#14201a'],
+ ['Lamborghini','Huracán EVO','2022','Petrol','7-speed DCT','₹4.20 Cr','car','#c9a100','#241d06']];
+var I=function(n){return '<svg class="i"><use href="#'+n+'"/></svg>'};
+$('#grid')[0].innerHTML=cars.map(function(c){
+ var msg=encodeURIComponent('Hello CITY CARS, I am interested in the '+c[2]+' '+c[0]+' '+c[1]+'.');
+ return '<article class="car-c rv"><div class="im" style="--g:'+c[8]+'"><span class="tag">Sample listing</span><svg viewBox="0 0 600 200" style="--c:'+c[7]+'"><use href="#'+c[6]+'"/></svg></div>'+
+ '<div class="bd"><span class="br">'+c[0]+'</span><h3>'+c[1]+'</h3>'+
+ '<div class="sp"><div><b>Year</b>'+c[2]+'</div><div><b>Fuel</b>'+c[3]+'</div><div><b>Gearbox</b>'+c[4]+'</div></div>'+
+ '<div class="pr">'+c[5]+'<small>Sample price. Call to confirm.</small></div>'+
+ '<div class="act"><a class="btn sm" href="tel:8898986789">View details</a><a class="btn red sm" target="_blank" rel="noopener" href="https://wa.me/918898986789?text='+msg+'">'+I('wa')+'Enquire</a></div></div></article>'}).join('');
+$('#gal')[0].innerHTML=cars.map(function(c){
+ return '<a href="https://www.instagram.com/tiwarimotors00/" target="_blank" rel="noopener" style="--g:'+c[8]+'" aria-label="View '+c[0]+' on Instagram"><svg class="car" viewBox="0 0 600 200" style="--c:'+c[7]+'"><use href="#'+c[6]+'"/></svg><span class="ov">'+I('ig')+'</span></a>'}).join('');
+var hd=$('#hd')[0],nv=$('#nv')[0];
+addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)},{passive:true});
+$('#bg')[0].onclick=function(){nv.classList.toggle('o')};
+$('nav a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('o')})});
+function start(){
+ if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hero h1 i',{yPercent:115,duration:1.2,ease:'power4.out',stagger:.14});
+ gsap.from('.hp',{y:24,opacity:0,duration:.9,delay:.5,stagger:.12,ease:'power3.out'});
+ gsap.from('.hero .car',{x:180,opacity:0,duration:1.8,ease:'power3.out'});
+ gsap.to('.hero .car',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',scrub:true,start:'top top',end:'bottom top'}});
+ $('.rv').forEach(function(e){gsap.from(e,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 90%'}})});
+ $('.par').forEach(function(e){gsap.fromTo(e,{x:-e.dataset.p},{x:+e.dataset.p,ease:'none',scrollTrigger:{trigger:e,scrub:true}})});
+ gsap.to('.fr .rev',{scaleY:0,duration:1.3,ease:'power4.inOut',scrollTrigger:{trigger:'.fr',start:'top 80%'}});
+}
+function done(){var l=$('#load')[0];
+ if(!window.gsap){l.remove();start();return}
+ gsap.timeline({onComplete:function(){l.remove();start()}})
+  .to('#load i',{width:200,duration:1.1,ease:'power2.inOut'})
+  .to('#load b',{opacity:0,duration:.4})
+  .to('#load',{yPercent:-100,duration:.8,ease:'power4.inOut'})}
+addEventListener('load',done);
+setTimeout(function(){var l=$('#load')[0];if(l&&!window.gsap){l.remove()}},3000);
+})();
+</script>
+</body>
+</html>
